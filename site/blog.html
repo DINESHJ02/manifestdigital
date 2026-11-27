@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Blog & Resources | ManifestDigital</title>
+
+  <meta
+    name="description"
+    content="Explore practical guides on website development, AI, UI/UX design and digital marketing from ManifestDigital."
+  >
+
+  <meta name="robots" content="index, follow">
+
+  <!-- Replace with your actual domain -->
+  <link rel="canonical" href="https://manifestdigital.netlify.app/blog.html">
+
+  <meta property="og:title" content="Blog & Resources | ManifestDigital">
+  <meta
+    property="og:description"
+    content="Practical insights on websites, AI, design and digital growth."
+  >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://manifestdigital.netlify.app/blog.html">
+  <meta
+    property="og:image"
+    content="https://manifestdigital.netlify.app/assets/logo.webp"
+  >
+
+  <link rel="icon" href="assets/icon.webp">
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* =========================================
+       MANIFESTDIGITAL BLOG PAGE
+       Brand: Navy #10105C | Orange #FF7900
+    ========================================= */
+
+    :root {
+      --md-navy: #10105C;
+      --md-orange: #FF7900;
+      --md-white: #FFFFFF;
+      --md-text: #18213A;
+      --md-muted: #64748B;
+      --md-bg: #F4F6FC;
+      --md-border: #E0E5EF;
+      --md-radius: 18px;
+    }
+
+    .blog-page {
+      background: var(--md-bg);
+      color: var(--md-text);
+    }
+
+    .blog-page * {
+      box-sizing: border-box;
+    }
+
+    .blog-page a {
+      text-decoration: none;
+    }
+
+    .blog-page .blog-hero {
+      background: var(--md-navy);
+      color: var(--md-white);
+      padding: 55px 0 65px;
+    }
+
+    .blog-page .blog-hero h1 {
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.15;
+      margin: 20px 0 14px;
+      color: var(--md-white);
+      font-weight: 800;
+    }
+
+    .blog-page .blog-hero p {
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 650px;
+      color: rgba(255, 255, 255, 0.85);
+      margin: 0;
+    }
+
+    .blog-page .blog-breadcrumb {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .blog-page .blog-breadcrumb a {
+      color: var(--md-white);
+      text-decoration: underline;
+    }
+
+    .blog-page .blog-section {
+      padding: 55px 0;
+    }
+
+    .blog-page .blog-section-heading {
+      margin-bottom: 25px;
+    }
+
+    .blog-page .blog-section-heading h2 {
+      color: var(--md-navy);
+      font-size: clamp(26px, 3vw, 36px);
+      margin: 0 0 10px;
+      font-weight: 800;
+    }
+
+    .blog-page .blog-section-heading p {
+      color: var(--md-muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Featured article */
+
+    .blog-page .featured-card {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      background: var(--md-white);
+      border: 1px solid var(--md-border);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 50px;
+    }
+
+    .blog-page .featured-visual {
+      min-height: 320px;
+      background:
+        radial-gradient(
+          circle at 80% 20%,
+          rgba(255, 121, 0, 0.45),
+          transparent 35%
+        ),
+        linear-gradient(135deg, #10105C, #25258A);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      color: white;
+      position: relative;
+    }
+
+    .blog-page .featured-visual::before {
+      content: "MD";
+      font-size: clamp(80px, 12vw, 150px);
+      font-weight: 900;
+      letter-spacing: -10px;
+      opacity: 0.12;
+      position: absolute;
+    }
+
+    .blog-page .featured-visual span {
+      position: relative;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .blog-page .featured-content {
+      padding: 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .blog-page .featured-content h2 {
+      font-size: clamp(25px, 3vw, 34px);
+      color: var(--md-navy);
+      line-height: 1.3;
+      margin: 18px 0;
+    }
+
+    .blog-page .featured-content p {
+      color: var(--md-muted);
+      line-height: 1.8;
+      margin: 0 0 22px;
+    }
+
+    /* Categories and labels */
+
+    .blog-page .blog-tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      background: rgba(255, 121, 0, 0.10);
+      color: #C45A00;
+      padding: 7px 12px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .blog-page .blog-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      color: var(--md-muted);
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    /* Search and filter */
+
+    .blog-page .blog-toolbar {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+
+    .blog-page .blog-field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--md-navy);
+      margin-bottom: 9px;
+    }
+
+    .blog-page .blog-field input,
+    .blog-page .blog-field select {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      background: white;
+      color: var(--md-text);
+      padding: 13px 16px;
+      font: inherit;
+      outline: none;
+    }
+
+    .blog-page .blog-field input:focus,
+    .blog-page .blog-field select:focus {
+      border-color: var(--md-orange);
+      box-shadow: 0 0 0 3px rgba(255, 121, 0, 0.12);
+    }
+
+    /* Blog grid */
+
+    .blog-page .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .blog-page .blog-card {
+      background: var(--md-white);
+      border: 1px solid var(--md-border);
+      border-radius: var(--md-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .blog-page .blog-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 35px rgba(16, 16, 92, 0.09);
+    }
+
+    .blog-page .blog-card-visual {
+      min-height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background:
+        radial-gradient(
+          circle at 80% 20%,
+          rgba(255, 121, 0, 0.35),
+          transparent 35%
+        ),
+        linear-gradient(135deg, #10105C, #25258A);
+      color: white;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    .blog-page .blog-card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .blog-page .blog-card h3 {
+      font-size: 21px;
+      line-height: 1.4;
+      color: var(--md-navy);
+      margin: 15px 0 12px;
+    }
+
+    .blog-page .blog-card p {
+      color: var(--md-muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin: 0 0 20px;
+    }
+
+    .blog-page .blog-card-footer {
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px solid var(--md-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .blog-page .read-link {
+      color: var(--md-navy);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .blog-page .read-link:hover {
+      color: var(--md-orange);
+    }
+
+    .blog-page .blog-card-footer span {
+      font-size: 12px;
+      color: var(--md-muted);
+    }
+
+    /* Results */
+
+    .blog-page .blog-results {
+      margin: 0 0 20px;
+      color: var(--md-muted);
+      font-size: 14px;
+    }
+
+    .blog-page .blog-empty {
+      background: white;
+      border: 1px solid var(--md-border);
+      border-radius: var(--md-radius);
+      padding: 45px 25px;
+      text-align: center;
+      grid-column: 1 / -1;
+    }
+
+    .blog-page .blog-empty h3 {
+      color: var(--md-navy);
+      margin: 0 0 10px;
+    }
+
+    .blog-page .blog-empty p {
+      color: var(--md-muted);
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    /* CTA */
+
+    .blog-page .blog-cta {
+      background: var(--md-navy);
+      color: white;
+      padding: 55px 30px;
+      border-radius: 22px;
+      text-align: center;
+      margin-top: 55px;
+    }
+
+    .blog-page .blog-cta h2 {
+      color: white;
+      font-size: clamp(26px, 3vw, 36px);
+      margin: 0 0 14px;
+    }
+
+    .blog-page .blog-cta p {
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.8;
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    .blog-page .blog-cta .blog-cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--md-orange);
+      color: var(--md-navy);
+      font-weight: 800;
+      padding: 14px 25px;
+      border-radius: 50px;
+      transition: transform 0.2s ease;
+    }
+
+    .blog-page .blog-cta .blog-cta-button:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 950px) {
+      .blog-page .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .blog-page .featured-card {
+        grid-template-columns: 1fr;
+      }
+
+      .blog-page .featured-visual {
+        min-height: 230px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .blog-page .blog-hero {
+        padding: 40px 0 45px;
+      }
+
+      .blog-page .blog-section {
+        padding: 38px 0;
+      }
+
+      .blog-page .blog-toolbar {
+        grid-template-columns: 1fr;
+      }
+
+      .blog-page .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blog-page .featured-content {
+        padding: 25px;
+      }
+
+      .blog-page .blog-cta {
+        padding: 40px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .blog-page *,
+      .blog-page *::before,
+      .blog-page *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header>
+    <div class="w">
+
+      <a href="index.html" aria-label="ManifestDigital home">
+        <img
+          src="assets/logo.webp"
+          alt="ManifestDigital logo"
+          width="200"
+          height="39"
+        >
+      </a>
+
+      <button
+        id="mb"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="nv"
+      >
+        ☰
+      </button>
+
+      <nav id="nv" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn" href="contact.html">Get Started</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <div class="blog-page">
+
+    <!-- Blog Hero -->
+    <section class="blog-hero">
+      <div class="w">
+
+        <div class="blog-breadcrumb">
+          <a href="index.html">Home</a>
+          / Blog &amp; Resources
+        </div>
+
+        <h1>Blog &amp; Resources</h1>
+
+        <p>
+          Insights, ideas and practical guides to help businesses grow
+          through technology, creativity and digital innovation.
+        </p>
+
+      </div>
+    </section>
+
+    <main id="main">
+
+      <!-- Blog Content -->
+      <section class="blog-section">
+        <div class="w">
+
+          <!-- Featured Article -->
+          <div class="blog-section-heading">
+            <h2>Featured Article</h2>
+            <p>
+              Explore our latest insights and practical advice for your business.
+            </p>
+          </div>
+
+          <article class="featured-card">
+
+            <div class="featured-visual" aria-hidden="true">
+              <span>Digital Growth</span>
+            </div>
+
+            <div class="featured-content">
+
+              <span class="blog-tag">Web Development</span>
+
+              <h2>
+                Why Every Small Business Needs a Professional Website
+              </h2>
+
+              <div class="blog-meta">
+                <span>ManifestDigital</span>
+                <span>•</span>
+                <span>5 min read</span>
+              </div>
+
+              <p>
+                Discover how a professional website can help your business
+                build trust, reach new customers and establish a strong
+                online presence.
+              </p>
+
+              <a
+                class="read-link"
+                href="contact.html"
+                aria-label="Contact ManifestDigital about website development"
+              >
+                Build Your Website →
+              </a>
+
+            </div>
+          </article>
+
+          <!-- Search and Category -->
+          <div class="blog-section-heading">
+            <h2>Explore Our Articles</h2>
+            <p>
+              Browse practical guides on websites, AI, design and digital growth.
+            </p>
+          </div>
+
+          <div class="blog-toolbar">
+
+            <div class="blog-field">
+              <label for="bs">Search Articles</label>
+              <input
+                id="bs"
+                type="search"
+                placeholder="Search articles..."
+                autocomplete="off"
+              >
+            </div>
+
+            <div class="blog-field">
+              <label for="bc">Category</label>
+              <select id="bc">
+                <option value="">All Categories</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                <option value="UI/UX Design">UI/UX Design</option>
+                <option value="Digital Marketing">Digital Marketing</option>
+                <option value="Business Growth">Business Growth</option>
+              </select>
+            </div>
+
+          </div>
+
+
+          <p class="blog-results" id="blog-results" role="status" aria-live="polite"></p>
+
+          <!-- Articles -->
+          <div class="blog-grid" id="posts">
+
+            <!-- Article 1 -->
+            <article
+              class="blog-card"
+              data-category="Web Development"
+              data-search="small business professional website online presence customers trust"
+            >
+
+              <div class="blog-card-visual" aria-hidden="true">WEB</div>
+
+              <div class="blog-card-body">
+
+                <span class="blog-tag">Web Development</span>
+
+                <h3>
+                  Why Every Small Business Needs a Professional Website
+                </h3>
+
+                <p>
+                  Learn how a business website helps build credibility,
+                  attract customers and grow your online presence.
+                </p>
+
+                <div class="blog-card-footer">
+                  <span>5 min read</span>
+                  <a class="read-link" href="contact.html">Read More →</a>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- Article 2 -->
+            <article
+              class="blog-card"
+              data-category="Web Development"
+              data-search="wordpress custom website development comparison business website"
+            >
+
+              <div class="blog-card-visual" aria-hidden="true">DEV</div>
+
+              <div class="blog-card-body">
+
+                <span class="blog-tag">Web Development</span>
+
+                <h3>
+                  WordPress vs Custom Website Development
+                </h3>
+
+                <p>
+                  Understand the differences between WordPress and custom
+                  development before choosing the right solution.
+                </p>
+
+                <div class="blog-card-footer">
+                  <span>6 min read</span>
+                  <a class="read-link" href="contact.html">Read More →</a>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- Article 3 -->
+            <article
+              class="blog-card"
+              data-category="Artificial Intelligence"
+              data-search="AI artificial intelligence small business automation productivity save time"
+            >
+
+              <div class="blog-card-visual" aria-hidden="true">AI</div>
+
+              <div class="blog-card-body">
+
+                <span class="blog-tag">Artificial Intelligence</span>
+
+                <h3>
+                  7 Ways AI Can Help Small Businesses
+                </h3>
+
+                <p>
+                  Explore practical ways businesses can use AI to improve
+                  productivity, automate tasks and save time.
+                </p>
+
+                <div class="blog-card-footer">
+                  <span>5 min read</span>
+                  <a class="read-link" href="contact.html">Read More →</a>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- Article 4 -->
+            <article
+              class="blog-card"
+              data-category="Digital Marketing"
+              data-search="online brand branding digital marketing business identity"
+            >
+
+              <div class="blog-card-visual" aria-hidden="true">BRAND</div>
+
+              <div class="blog-card-body">
+
+                <span class="blog-tag">Digital Marketing</span>
+
+                <h3>
+                  How to Build a Strong Online Brand
+                </h3>
+
+                <p>
+                  Discover how consistent branding, design and digital
+                  presence can help your business stand out.
+                </p>
+
+                <div class="blog-card-footer">
+                  <span>4 min read</span>
+                  <a class="read-link" href="contact.html">Read More →</a>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- Article 5 -->
+            <article
+              class="blog-card"
+              data-category="UI/UX Design"
+              data-search="website design UI UX mistakes user experience visitors conversion"
+            >
+
+              <div class="blog-card-visual" aria-hidden="true">UI/UX</div>
+
+              <div class="blog-card-body">
+
+                <span class="blog-tag">UI/UX Design</span>
+
+                <h3>
+                  10 Website Design Mistakes to Avoid
+                </h3>
+
+                <p>
+                  Learn common design mistakes that can affect user
+                  experience, trust and website performance.
+                </p>
+
+                <div class="blog-card-footer">
+                  <span>7 min read</span>
+                  <a class="read-link" href="contact.html">Read More →</a>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- Article 6 -->
+            <article
+              class="blog-card"
+              data-category="Business Growth"
+              data-search="business website get more customers leads online growth"
+            >
+
+              <div class="blog-card-visual" aria-hidden="true">GROW</div>
+
+              <div class="blog-card-body">
+
+                <span class="blog-tag">Business Growth</span>
+
+                <h3>
+                  How to Get More Customers Through Your Website
+                </h3>
+
+                <p>
+                  Explore simple website improvements that can help
+                  businesses attract visitors and generate enquiries.
+                </p>
+
+                <div class="blog-card-footer">
+                  <span>6 min read</span>
+                  <a class="read-link" href="contact.html">Read More →</a>
+                </div>
+
+              </div>
+            </article>
+
+            <div class="blog-empty" id="blog-empty" style="display:none">
+              <h3>No articles found</h3>
+              <p>Try a different search term or category.</p>
+            </div>
+
+          </div>
+
+
+          <!-- CTA -->
+          <div class="blog-cta">
+
+            <h2>Ready to Grow Your Business?</h2>
+
+            <p>
+              Let's build a powerful digital presence for your business
+              with professional websites, creative design and innovative
+              digital solutions.
+            </p>
+
+            <a class="blog-cta-button" href="contact.html">
+              Let's Work Together →
+            </a>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="w">
+
+      <div
+        class="g"
+        style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px"
+      >
+
+        <div>
+          <img
+            class="fl"
+            src="assets/logo.webp"
+            alt="ManifestDigital"
+          >
+
+          <p>
+            Digital solutions and creative technology for growing businesses.
+          </p>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="portfolio.html">Portfolio</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div>
+          <h4>Services</h4>
+          <a href="services.html#website-development">Web Development</a>
+          <a href="services.html#ecommerce">E-commerce</a>
+          <a href="services.html#ui-ux-design">UI/UX Design</a>
+          <a href="services.html#branding">Branding</a>
+          <a href="services.html#seo-digital-marketing">Digital Marketing</a>
+          <a href="services.html#ai-solutions">AI Solutions</a>
+        </div>
+
+        <div>
+          <h4>Legal</h4>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+          <a href="cookies.html">Cookies Policy</a>
+          <a href="refund.html">Refund Policy</a>
+          <button class="cs" type="button">Cookie Settings</button>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+
+          <p>
+            Email: manifestdigital25@gmail.com<br>
+            Phone: 7339270572<br>
+            Address: No.588, Mettu Street, Thekkalur<br>
+            Grievance contact: Dinesh J /
+            manifestdigital25@gmail.com
+          </p>
+        </div>
+
+      </div>
+
+      <p
+        style="margin-top:30px;border-top:1px solid rgba(255,255,255,.2);padding-top:16px"
+      >
+        © <span id="y">2026</span> ManifestDigital. All rights reserved.
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a
+    class="wa"
+    href="https://wa.me/917339270572"
+    rel="noopener"
+    target="_blank"
+    aria-label="Chat on WhatsApp"
+  >
+    WhatsApp
+  </a>
+
+  <!-- Cookie preferences -->
+  <div id="cb" role="dialog" aria-label="Cookie preferences">
+
+    <p>
+      <b>Cookies.</b>
+      We use essential cookies only by default. Optional analytics and
+      marketing cookies stay off unless you allow them.
+      See our <a href="cookies.html">Cookies Policy</a>.
+    </p>
+
+    <div id="cp">
+
+      <label>
+        <input type="checkbox" checked disabled>
+        Essential (always on)
+      </label>
+
+      <label>
+        <input type="checkbox" id="ca">
+        Analytics
+      </label>
+
+      <label>
+        <input type="checkbox" id="cm">
+        Marketing
+      </label>
+
+    </div>
+
+    <div class="b">
+
+      <button class="btn" id="aa" type="button">
+        Accept All
+      </button>
+
+      <button class="btn s" id="rj" type="button">
+        Reject Non-Essential
+      </button>
+
+      <button class="btn s" id="cu" type="button">
+        Customize
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- Search and category filter -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const searchInput = document.getElementById("bs");
+      const categorySelect = document.getElementById("bc");
+      const postsContainer = document.getElementById("posts");
+      const emptyState = document.getElementById("blog-empty");
+      const resultsText = document.getElementById("blog-results");
+
+      if (!searchInput || !categorySelect || !postsContainer) {
+        return;
+      }
+
+      const articles = Array.from(
+        postsContainer.querySelectorAll(".blog-card")
+      );
+
+      function filterArticles() {
+
+        const searchTerm = searchInput.value
+          .trim()
+          .toLowerCase();
+
+        const selectedCategory = categorySelect.value;
+
+        let visibleCount = 0;
+
+        articles.forEach(function (article) {
+
+          const title = article.querySelector("h3")?.textContent || "";
+          const description = article.querySelector("p")?.textContent || "";
+          const category = article.dataset.category || "";
+          const keywords = article.dataset.search || "";
+
+          const searchableText = (
+            title + " " +
+            description + " " +
+            category + " " +
+            keywords
+          ).toLowerCase();
+
+          const matchesSearch =
+            searchableText.includes(searchTerm);
+
+          const matchesCategory =
+            !selectedCategory ||
+            category === selectedCategory;
+
+          const isVisible =
+            matchesSearch && matchesCategory;
+
+          article.style.display = isVisible ? "flex" : "none";
+
+          if (isVisible) {
+            visibleCount++;
+          }
+
+        });
+
+        emptyState.style.display =
+          visibleCount === 0 ? "block" : "none";
+
+        if (visibleCount === 1) {
+          resultsText.textContent = "Showing 1 article";
+        } else {
+          resultsText.textContent =
+            "Showing " + visibleCount + " articles";
+        }
+
+      }
+
+      searchInput.addEventListener("input", filterArticles);
+
+      categorySelect.addEventListener(
+        "change",
+        filterArticles
+      );
+
+      filterArticles();
+
+    });
+  </script>
+
+  <!-- Existing site scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

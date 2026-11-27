@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manifestdigital.netlify.app/sitemap.xml
